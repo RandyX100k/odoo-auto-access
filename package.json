@@ -1,0 +1,79 @@
+{
+  "name": "odoo-auto-access",
+  "displayName": "Odoo Auto Access",
+  "description": "Mantiene sincronizado tu módulo de Odoo: agrega permisos, imports y manifest al guardar un modelo, y quita permisos e imports al borrarlo.",
+  "version": "0.4.3",
+  "publisher": "randyx",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:python"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "odooAutoAccess.generate",
+        "title": "Odoo: Generar permisos e imports del archivo actual"
+      }
+    ],
+    "configuration": {
+      "title": "Odoo Auto Access",
+      "properties": {
+        "odooAutoAccess.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Crear los permisos al guardar el archivo"
+        },
+        "odooAutoAccess.addImports": {
+          "type": "boolean",
+          "default": true,
+          "description": "Agregar los import que falten en __init__.py"
+        },
+        "odooAutoAccess.removeDeleted": {
+          "type": "boolean",
+          "default": true,
+          "description": "Quitar los permisos de modelos que ya no existen y los import de archivos o carpetas borrados"
+        },
+        "odooAutoAccess.group": {
+          "type": "string",
+          "default": "base.group_user",
+          "description": "Grupo que recibe los permisos"
+        },
+        "odooAutoAccess.modelPermissions": {
+          "type": "string",
+          "default": "1,1,1,0",
+          "pattern": "^[01],[01],[01],[01]$",
+          "description": "Permisos para models.Model: leer,escribir,crear,borrar"
+        },
+        "odooAutoAccess.transientPermissions": {
+          "type": "string",
+          "default": "1,1,1,1",
+          "pattern": "^[01],[01],[01],[01]$",
+          "description": "Permisos para models.TransientModel: leer,escribir,crear,borrar"
+        }
+      }
+    }
+  },
+  "keywords": [
+    "odoo",
+    "python",
+    "ir.model.access",
+    "manifest",
+    "security"
+  ],
+  "author": {
+    "name": "Randy Daniel Ciprian Salcedo",
+    "url": "https://github.com/RandyX100k"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RandyX100k/odoo-auto-access.git"
+  }
+}
